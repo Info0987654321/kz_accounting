@@ -1,0 +1,33 @@
+{% set company = frappe.get_doc("Company", doc.company) %}
+{% set customer = frappe.get_doc("Customer", doc.customer) %}
+<div style="font-family: Arial, sans-serif; font-size: 12px; color: #000;">
+<table style="width: 100%; border-collapse: collapse; margin-bottom: 15px;" border="1" cellpadding="5">
+<tr>
+<td style="width: 55%;"><strong>Beneficiary (Supplier):</strong><br>{{ company.company_name }}<br>BIN/IIN: {{ company.custom_bin or company.tax_id or "-" }}</td>
+<td style="width: 25%;"><strong>IIK (IBAN):</strong><br>{{ company.custom_iik or "-" }}</td>
+<td style="width: 20%;"><strong>KBe:</strong><br>{{ company.custom_kbe or "17" }}</td>
+</tr>
+<tr>
+<td><strong>Beneficiary Bank:</strong><br>{{ company.custom_bank_name or "-" }}</td>
+<td><strong>BIK:</strong><br>{{ company.custom_bik or "-" }}</td>
+<td><strong>Payment Purpose Code:</strong><br>859 / 710</td>
+</tr>
+</table>
+<h3 style="border-bottom: 2px solid #000; padding-bottom: 5px;">INVOICE FOR PAYMENT No. {{ doc.name }} dated {{ frappe.utils.formatdate(doc.posting_date, "dd.MM.yyyy") }}</h3>
+<p><strong>Supplier:</strong> BIN/IIN {{ company.custom_bin or company.tax_id or "-" }}, {{ company.company_name }}</p>
+<p><strong>Customer (Payer):</strong> BIN/IIN {{ customer.custom_bin or customer.tax_id or "-" }}, {{ customer.customer_name }}</p>
+<table style="width: 100%; border-collapse: collapse; margin-top: 10px;" border="1" cellpadding="5">
+<thead><tr style="background-color: #f2f2f2;"><th>#</th><th>Code</th><th>Service / Item Name</th><th>Qty</th><th>Unit</th><th>Price (KZT)</th><th>Total (KZT)</th></tr></thead>
+<tbody>
+{% for row in doc.items %}
+<tr><td style="text-align:center;">{{ loop.index }}</td><td>{{ row.item_code }}</td><td>{{ row.item_name }}</td><td style="text-align:right;">{{ row.qty }}</td><td style="text-align:center;">{{ row.uom }}</td><td style="text-align:right;">{{ "{:,.2f}".format(row.rate) }}</td><td style="text-align:right;">{{ "{:,.2f}".format(row.amount) }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+<div style="text-align: right; margin-top: 10px; font-size: 13px;">
+<p><strong>Total Amount: {{ "{:,.2f}".format(doc.grand_total) }} KZT</strong></p>
+<p><strong>Including VAT: {{ "{:,.2f}".format(doc.total_taxes_and_charges) }} KZT</strong></p>
+</div>
+<p style="margin-top: 10px;"><strong>Total items: {{ doc.items|length }}, for the amount of {{ doc.in_words or "" }}</strong></p>
+<div style="margin-top: 30px;"><strong>Authorized Signature:</strong> _________________________ / _______________________ /</div>
+</div>

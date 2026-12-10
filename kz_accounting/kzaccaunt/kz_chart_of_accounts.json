@@ -1,0 +1,58 @@
+{
+    "country_code": "kz",
+    "name": "Kazakhstan Standard Chart of Accounts (NSFO / Services)",
+    "tree": {
+        "1000 - Current Assets": {
+            "is_group": 1,
+            "root_type": "Asset",
+            "1010 - Cash on Hand": {"account_type": "Cash", "is_group": 0},
+            "1030 - Cash in Bank (Current Accounts)": {"account_type": "Bank", "is_group": 0},
+            "1210 - Accounts Receivable (Customers)": {"account_type": "Receivable", "is_group": 0},
+            "1250 - Employee Advances": {"account_type": "Receivable", "is_group": 0},
+            "1310 - Raw Materials and Medical Supplies": {"account_type": "Stock", "is_group": 0},
+            "1330 - Goods for Resale": {"account_type": "Stock", "is_group": 0},
+            "1420 - Value Added Tax (VAT Recoverable)": {"account_type": "Tax", "is_group": 0},
+            "1710 - Short-term Advances Paid": {"account_type": "Current Asset", "is_group": 0}
+        },
+        "2000 - Non-current Assets": {
+            "is_group": 1,
+            "root_type": "Asset",
+            "2410 - Fixed Assets (Medical Equipment)": {"account_type": "Fixed Asset", "is_group": 0},
+            "2420 - Accumulated Depreciation": {"account_type": "Accumulated Depreciation", "is_group": 0}
+        },
+        "3000 - Current Liabilities": {
+            "is_group": 1,
+            "root_type": "Liability",
+            "3120 - Individual Income Tax (IIT / IPN)": {"account_type": "Tax", "is_group": 0},
+            "3130 - Value Added Tax (VAT Payable)": {"account_type": "Tax", "is_group": 0},
+            "3150 - Social Tax (SN)": {"account_type": "Tax", "is_group": 0},
+            "3210 - Social Insurance and Medical Insurance (SO / OSMS)": {"account_type": "Tax", "is_group": 0},
+            "3220 - Pension Contributions (OPV / OPVR)": {"account_type": "Tax", "is_group": 0},
+            "3310 - Accounts Payable (Suppliers)": {"account_type": "Payable", "is_group": 0},
+            "3350 - Salaries Payable": {"account_type": "Payable", "is_group": 0},
+            "3510 - Short-term Advances Received": {"account_type": "Current Liability", "is_group": 0}
+        },
+        "5000 - Equity": {
+            "is_group": 1,
+            "root_type": "Equity",
+            "5030 - Share Capital": {"account_type": "Equity", "is_group": 0},
+            "5610 - Retained Earnings": {"account_type": "Equity", "is_group": 0}
+        },
+        "6000 - Income": {
+            "is_group": 1,
+            "root_type": "Income",
+            "6010 - Revenue from Medical Services and Sales": {"account_type": "Income Account", "is_group": 0},
+            "6020 - Sales Returns and Discounts": {"account_type": "Income Account", "is_group": 0},
+            "6290 - Other Income": {"account_type": "Income Account", "is_group": 0}
+        },
+        "7000 - Expenses": {
+            "is_group": 1,
+            "root_type": "Expense",
+            "7010 - Cost of Goods Sold and Services": {"account_type": "Cost of Goods Sold", "is_group": 0},
+            "7110 - Selling and Service Delivery Expenses": {"account_type": "Expense Account", "is_group": 0},
+            "7210 - Administrative Expenses": {"account_type": "Expense Account", "is_group": 0},
+            "7420 - Loss on Disposal of Assets": {"account_type": "Expense Account", "is_group": 0},
+            "7470 - Other Expenses (Round Off and FX Loss)": {"account_type": "Round Off", "is_group": 0}
+        }
+    }
+}

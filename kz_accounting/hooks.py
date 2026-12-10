@@ -279,3 +279,42 @@ app_license = "gpl-3.0"
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
 
+
+standard_chart_of_accounts = {
+	"Kazakhstan": [
+		"kz_accounting/kzaccount/kz_chart_of_accounts.json"
+	]
+}
+
+after_install = [
+    "kz_accounting.setup.custom_fields.setup_kz_custom_fields",
+    "kz_accounting.setup.setup_defaults.setup_kz_defaults",
+    "kz_accounting.print_format.setup_print_formats.setup_kz_print_formats",
+    "kz_accounting.payroll_kz.setup_payroll.setup_kz_payroll_components",
+    "kz_accounting.fno.setup_fno.setup_kz_tax_declaration",
+    "kz_accounting.fno.setup_fno.setup_kz_fno_client_script",
+    "kz_accounting.esf.setup_esf.setup_kz_esf_client_script"
+]
+
+after_migrate = [
+    "kz_accounting.setup.custom_fields.setup_kz_custom_fields",
+    "kz_accounting.setup.setup_defaults.setup_kz_defaults",
+    "kz_accounting.print_format.setup_print_formats.setup_kz_print_formats",
+    "kz_accounting.payroll_kz.setup_payroll.setup_kz_payroll_components",
+    "kz_accounting.fno.setup_fno.setup_kz_tax_declaration",
+    "kz_accounting.fno.setup_fno.setup_kz_fno_client_script",
+    "kz_accounting.esf.setup_esf.setup_kz_esf_client_script"
+]
+
+
+doc_events = {
+    "Sales Invoice": {
+        "on_submit": "kz_accounting.utils.medical_bridge.on_sales_invoice_submit"
+    }
+}
+doctype_list_js = {
+    "Sales Invoice": "public/js/sales_invoice_list.js"
+}
+doctype_js = {
+    "KZ Tax Declaration": "public/js/kz_tax_declaration.js"
+}

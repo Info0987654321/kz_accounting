@@ -1,0 +1,27 @@
+{% set company = frappe.get_doc("Company", doc.company) %}
+{% set customer = frappe.get_doc("Customer", doc.customer) %}
+<div style="font-family: Arial, sans-serif; font-size: 11px; color: #000;">
+<div style="text-align: right; font-size: 10px; margin-bottom: 10px;">Appendix 50 to the Order of the Minister of Finance of the RK<br>Form R-1 (Certificate of Completion / Services Rendered)</div>
+<table style="width: 100%; border-collapse: collapse; margin-bottom: 10px;" border="1" cellpadding="4">
+<tr><td style="width: 75%;"><strong>Customer:</strong> {{ customer.customer_name }}</td><td style="width: 25%;"><strong>BIN/IIN:</strong> {{ customer.custom_bin or customer.tax_id or "-" }}</td></tr>
+<tr><td><strong>Contractor (Clinic):</strong> {{ company.company_name }}</td><td><strong>BIN/IIN:</strong> {{ company.custom_bin or company.tax_id or "-" }}</td></tr>
+</table>
+<table style="width: 40%; border-collapse: collapse; margin-left: auto; margin-bottom: 15px;" border="1" cellpadding="4">
+<tr><th>Document No.</th><th>Date</th></tr>
+<tr><td style="text-align: center;">{{ doc.name }}</td><td style="text-align: center;">{{ frappe.utils.formatdate(doc.posting_date, "dd.MM.yyyy") }}</td></tr>
+</table>
+<h4 style="text-align: center; margin: 10px 0;">CERTIFICATE OF COMPLETION (SERVICES RENDERED)</h4>
+<table style="width: 100%; border-collapse: collapse;" border="1" cellpadding="4">
+<thead><tr style="background-color: #f2f2f2; text-align: center;"><th>#</th><th>Name of Works / Medical Services</th><th>Completion Date</th><th>Unit</th><th>Qty</th><th>Unit Price (KZT)</th><th>Total Cost (KZT)</th></tr></thead>
+<tbody>
+{% for row in doc.items %}
+<tr><td style="text-align: center;">{{ loop.index }}</td><td>{{ row.item_name }}</td><td style="text-align: center;">{{ frappe.utils.formatdate(doc.posting_date, "dd.MM.yyyy") }}</td><td style="text-align: center;">{{ row.uom }}</td><td style="text-align: right;">{{ row.qty }}</td><td style="text-align: right;">{{ "{:,.2f}".format(row.rate) }}</td><td style="text-align: right;">{{ "{:,.2f}".format(row.amount) }}</td></tr>
+{% endfor %}
+<tr><td colspan="4" style="text-align: right;"><strong>Total:</strong></td><td style="text-align: right;"><strong>{{ doc.total_qty }}</strong></td><td style="text-align: center;">X</td><td style="text-align: right;"><strong>{{ "{:,.2f}".format(doc.grand_total) }}</strong></td></tr>
+</tbody>
+</table>
+<table style="width: 100%; margin-top: 30px; border-collapse: collapse;">
+<tr><td style="width: 50%; vertical-align: top;"><strong>Handed over by (Contractor):</strong><br><br>_______________________ / _______________________ /<br><span style="font-size: 9px;">(Position, Signature, Stamp)</span></td>
+<td style="width: 50%; vertical-align: top;"><strong>Accepted by (Customer):</strong><br><br>_______________________ / _______________________ /<br><span style="font-size: 9px;">(Position, Signature, Stamp)</span></td></tr>
+</table>
+</div>
