@@ -65,3 +65,24 @@ def setup_kz_defaults():
                 }).insert(ignore_permissions=True)
 
     frappe.db.commit()
+
+def setup_kz_workspace():
+    mod = frappe.db.get_value("Module Def", {"app_name": "kz_accounting"}, "name")
+    if not frappe.db.exists("Workspace", "KZ Accounting"):
+        frappe.get_doc({
+            "doctype": "Workspace",
+            "name": "KZ Accounting",
+            "label": "KZ Accounting",
+            "title": "KZ Accounting",
+            "module": mod,
+            "icon": "accounting",
+            "public": 1,
+            "is_hidden": 0,
+            "content": '[{"id":"hdr1","type":"header","data":{"text":"<span class=\\"h4\\"><b>KZ Accounting & Taxes</b></span>","col":12}},{"id":"sc1","type":"shortcut","data":{"shortcut_name":"KZ Tax Declaration","col":4}},{"id":"sc2","type":"shortcut","data":{"shortcut_name":"Sales Invoice","col":4}},{"id":"sc3","type":"shortcut","data":{"shortcut_name":"Chart of Accounts","col":4}}]',
+            "shortcuts": [
+                {"label": "KZ Tax Declaration", "type": "DocType", "link_to": "KZ Tax Declaration"},
+                {"label": "Sales Invoice", "type": "DocType", "link_to": "Sales Invoice"},
+                {"label": "Chart of Accounts", "type": "DocType", "link_to": "Account"}
+            ]
+        }).insert(ignore_permissions=True)
+        frappe.db.commit()

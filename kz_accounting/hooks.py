@@ -1,12 +1,28 @@
 app_name = "kz_accounting"
-app_title = "KzAccaunt"
+app_title = "KZ Accounting"
 app_publisher = "AlmatyOne"
-app_description = "kz_accounting"
+app_description = "Accounting and Tax Localization for Kazakhstan"
 app_email = "info@almaty.one"
-app_license = "gpl-3.0"
+app_license = "mit"
+app_logo_url = "/assets/kz_accounting/images/buhkz.png"
+
+website_context = {
+	"favicon": "/assets/kz_accounting/images/buh_favicon.ico",
+	"splash_image": "/assets/kz_accounting/images/buhkz.png"
+}
+
+add_to_apps_screen = [
+	{
+		"name": "kz_accounting",
+		"logo": "/assets/kz_accounting/images/buh_logo.svg",
+		"title": "KZ Accounting",
+		"route": "/app/kz-accounting"
+	}
+]
 
 # Apps
 # ------------------
+
 
 # required_apps = []
 
@@ -15,7 +31,7 @@ app_license = "gpl-3.0"
 # 	{
 # 		"name": "kz_accounting",
 # 		"logo": "/assets/kz_accounting/logo.png",
-# 		"title": "KzAccaunt",
+# 		"title": "KZ Accounting",
 # 		"route": "/kz_accounting",
 # 		"has_permission": "kz_accounting.api.permission.has_app_permission",
 # 	}
@@ -293,7 +309,8 @@ after_install = [
     "kz_accounting.payroll_kz.setup_payroll.setup_kz_payroll_components",
     "kz_accounting.fno.setup_fno.setup_kz_tax_declaration",
     "kz_accounting.fno.setup_fno.setup_kz_fno_client_script",
-    "kz_accounting.esf.setup_esf.setup_kz_esf_client_script"
+    "kz_accounting.esf.setup_esf.setup_kz_esf_client_script",
+    "kz_accounting.setup.setup_defaults.setup_kz_workspace"
 ]
 
 after_migrate = [
@@ -303,15 +320,16 @@ after_migrate = [
     "kz_accounting.payroll_kz.setup_payroll.setup_kz_payroll_components",
     "kz_accounting.fno.setup_fno.setup_kz_tax_declaration",
     "kz_accounting.fno.setup_fno.setup_kz_fno_client_script",
-    "kz_accounting.esf.setup_esf.setup_kz_esf_client_script"
+    "kz_accounting.esf.setup_esf.setup_kz_esf_client_script",
+    "kz_accounting.setup.setup_defaults.setup_kz_workspace"
 ]
 
 
-doc_events = {
-    "Sales Invoice": {
-        "on_submit": "kz_accounting.utils.medical_bridge.on_sales_invoice_submit"
-    }
-}
+#doc_events = {
+#    "Sales Invoice": {
+#        "on_submit": "kz_accounting.utils.medical_bridge.on_sales_invoice_submit"
+#    }
+#}
 doctype_list_js = {
     "Sales Invoice": "public/js/sales_invoice_list.js"
 }
