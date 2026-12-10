@@ -1,0 +1,25 @@
+{
+  "name": "KZ Accounting — Бухгалтерия РК",
+  "short_name": "Бухгалтерия РК",
+  "description": "Бухгалтерский и налоговый учет Республики Казахстан",
+  "start_url": "/desk/kz-accounting",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#ffffff",
+  "theme_color": "#1e40af",
+  "icons": [
+    {
+      "src": "/assets/kz_accounting/images/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/assets/kz_accounting/images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

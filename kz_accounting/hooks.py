@@ -19,6 +19,13 @@ add_to_apps_screen = [
 		"route": "/app/kz-accounting"
 	}
 ]
+#app_include_js = "/assets/almatyhealthcare/js/almatyhealthcare.js"
+app_include_js = [
+    "/assets/kz_accounting/js/pwa_init.js",
+]
+
+
+
 
 # Apps
 # ------------------
