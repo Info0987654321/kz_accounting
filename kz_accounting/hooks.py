@@ -343,3 +343,5 @@ doctype_list_js = {
 doctype_js = {
     "KZ Tax Declaration": "public/js/kz_tax_declaration.js"
 }
+
+web_include_js = ["/assets/kz_accounting/js/pwa_init.js"]
