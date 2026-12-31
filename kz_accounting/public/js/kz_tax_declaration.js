@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (c) 2026, Almaty Healthcare (https://healthcare.almaty.one)
+// For license information, please see license.txt
+
 frappe.ui.form.on('KZ Tax Declaration', {
     refresh: function(frm) {
         frm.add_custom_button(__('Calculate (Fill Form)'), function() {

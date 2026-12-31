@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (c) 2026, Almaty Healthcare (https://healthcare.almaty.one)
+// For license information, please see license.txt
+
 frappe.listview_settings['Sales Invoice'] = frappe.listview_settings['Sales Invoice'] || {};
 const orig_onload = frappe.listview_settings['Sales Invoice'].onload;
 
